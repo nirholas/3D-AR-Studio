@@ -1,13 +1,11 @@
 # 3D AR Studio
 
 <!-- three.ws:badges -->
-[![GitHub stars](https://img.shields.io/github/stars/nirholas/3D-AR-Studio?style=flat&logo=github)](https://github.com/nirholas/3D-AR-Studio/stargazers) [![License](https://img.shields.io/github/license/nirholas/3D-AR-Studio?style=flat)](https://github.com/nirholas/3D-AR-Studio/blob/HEAD/LICENSE) [![Last commit](https://img.shields.io/github/last-commit/nirholas/3D-AR-Studio?style=flat)](https://github.com/nirholas/3D-AR-Studio/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/3D-AR-Studio/pulls)
+[![GitHub stars](https://img.shields.io/github/stars/nirholas/3D-AR-Studio?style=flat&logo=github)](https://github.com/nirholas/3D-AR-Studio/stargazers) [![License](https://img.shields.io/github/license/nirholas/3D-AR-Studio?style=flat)](https://github.com/nirholas/3D-AR-Studio/blob/HEAD/LICENSE) [![Last commit](https://img.shields.io/github/last-commit/nirholas/3D-AR-Studio?style=flat)](https://github.com/nirholas/3D-AR-Studio/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/3D-AR-Studio/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/3D-AR-Studio/blob/HEAD/AGENTS.md)
 <!-- /three.ws:badges -->
 
 
 **Drop a full augmented-reality studio into any web page.**
-
-3D AR Studio (`3d-ar-studio`) is a JavaScript library, `<ar-studio>` web component and MCP server for web developers and AI agents that places multiple 3D models in a person's real room through the phone camera, using WebXR, AR Quick Look or Scene Viewer depending on the device.
 
 Place as many 3D models as you like in your real room through the camera, describe a new one
 and watch it appear, arrange everything by hand, then share the whole scene as a link, a QR
@@ -21,14 +19,10 @@ code, or a live room someone else can build in with you.
 ```
 
 That is a working AR studio. No build step, no API key, no account. It comes wired to a free
-library of a few hundred public-domain models; point it at your own catalogue with one option
-when you are ready. Text-to-3D runs on the free three.ws lane, which makes models for a three.ws
-account: pass a key as `generate: { apiKey }` (or the `api-key` attribute) to turn Generate on,
-see [`generate`](#options) below.
+library of a few hundred public-domain models and a free, keyless text-to-3D lane; point it at
+your own catalogue with one option when you are ready.
 
 ---
-
-> **Source of truth.** This package lives in the three.ws monorepo at [`packages/ar-studio`](https://github.com/nirholas/three.ws/tree/main/packages/ar-studio) and is mirrored one-way to [nirholas/3D-AR-Studio](https://github.com/nirholas/3D-AR-Studio). The hosted studio at [three.ws/ar/studio](https://three.ws/ar/studio) imports these same modules, so a fix here is a fix there. Send pull requests against the monorepo.
 
 ## Why this exists
 
@@ -191,7 +185,7 @@ almost always why, and the studio says so in the status line rather than failing
 | Option | Default | What it does |
 | --- | --- | --- |
 | `assets` | `'three.ws'` | Where models come from: a preset key, a manifest URL, a source object, or an array of them. |
-| `generate` | hidden until set up | `{ enabled, endpoint, apiKey, headers, kind, tier, timeoutMs, pollMs }`. The default three.ws connector makes models only for a three.ws account, so Generate appears once `apiKey` (a key from [three.ws/dashboard/api-keys](https://three.ws/dashboard/api-keys)) or an `Authorization` header is set. A key in a public page is readable by anyone, so on a public site point `endpoint` at a route on your own server that adds the key; any MCP server exposing a compatible generate tool works. |
+| `generate` | enabled | `{ enabled, endpoint, kind, tier, timeoutMs, pollMs }`. `endpoint` is any MCP server exposing a compatible generate tool. |
 | `rooms` | enabled | `{ enabled, server }`. Point `server` at your own Colyseus deployment to host shared rooms yourself. |
 | `animations` | three.ws idle clip | `{ enabled, manifestUrl, clip }`. The clip retargeted onto humanoid models that ship no animation. |
 | `lighting` | `'studio'` HDRI | `{ preset, urls }`. `preset: null` uses procedural lighting only and downloads no HDRI. |
@@ -266,13 +260,9 @@ studio.destroy()                             // releases camera, socket and GPU 
   title="Acme AR"
   accent="#00b894"
   generate="true"
-  api-key="sk_live_..."
   rooms="true"
 ></ar-studio>
 ```
-
-`api-key` turns Generate on against the three.ws lane; leave it out to offer only the model
-library. It is readable in the page source, so prefer your own `endpoint` on a public site.
 
 `element.studio` is the live instance. Importing `3d-ar-studio/auto` (what the CDN bundle
 does) registers the element for you.
@@ -307,14 +297,13 @@ npx 3d-ar-studio-mcp
   "mcpServers": {
     "3d-ar-studio": {
       "command": "npx",
-      "args": ["-y", "3d-ar-studio-mcp"],
-      "env": { "THREE_WS_API_KEY": "sk_live_..." }
+      "args": ["-y", "3d-ar-studio-mcp"]
     }
   }
 }
 ```
 
-Searching, composing and AR links need no key. `generate_3d_model` makes the model on three.ws, which needs a free three.ws account: create an API key at [three.ws/dashboard/api-keys](https://three.ws/dashboard/api-keys) and set it as `THREE_WS_API_KEY` in the server's `env`.
+No API key. Every tool is free and keyless.
 
 | Tool | What it does |
 | --- | --- |
@@ -329,7 +318,6 @@ Searching, composing and AR links need no key. `generate_3d_model` makes the mod
 | --- | --- | --- |
 | `AR_STUDIO_PAGE_URL` | the hosted demo | The page `compose_ar_scene` links to. Set it to your own deployment. |
 | `AR_STUDIO_ASSETS` | the free CC0 library | Catalogue `search_models` searches. |
-| `THREE_WS_API_KEY` | none | A three.ws API key, sent as a bearer on generation. Making a model on three.ws needs one. |
 | `AR_STUDIO_MCP_ENDPOINT` | three.ws 3D Studio | The MCP endpoint used for generation. |
 | `AR_STUDIO_ORIGIN` | `https://three.ws` | Origin for hosted AR launch and viewer links. |
 
@@ -472,10 +460,10 @@ real floor. On iOS that is what Quick Look is for, and the studio's status line 
 
 ```bash
 npm install
-npm test                 # 80 unit tests, no browser needed
+npm test                 # 75 unit tests, no browser needed
 npm run build            # dist/ bundles
 npm run build:site       # docs/ (the GitHub Pages site)
-npm run test:browser     # end-to-end checks in a real browser (needs Playwright)
+npm run test:browser     # 35 end-to-end checks in a real browser (needs Playwright)
 npm run inspect          # MCP Inspector against the local server
 ```
 
@@ -483,36 +471,6 @@ The published site is committed under `docs/` and served by GitHub Pages from th
 branch. There is no CI workflow: `npm run build && npm run build:site`, commit, push.
 
 ---
-
-## FAQ
-
-### Does 3D AR Studio work on iPhone?
-
-Yes, through Apple's AR Quick Look, because iOS Safari has no WebXR. Tapping **Place in your space** converts the model to USDZ on the device and opens it with real ARKit tracking, one model at a time. The in-page multi-model scene stays available alongside it with camera passthrough, but passthrough has no plane detection.
-
-### Do I need an API key or an account to use it?
-
-Not to run the studio, browse the free CC0 model library, arrange models or share scenes. Only text-to-3D generation needs a free three.ws account: pass its key as `generate: { apiKey }` (or the `api-key` attribute), or set `THREE_WS_API_KEY` for the MCP server. A key placed in a public page is readable by anyone, so on a public site point `generate.endpoint` at a route on your own server.
-
-### How do I add it to Claude Desktop, Cursor or another MCP client?
-
-Add an `mcpServers` entry that runs `npx -y 3d-ar-studio-mcp`, as shown in the MCP server section, and optionally set `THREE_WS_API_KEY` in its `env`. It exposes six tools: `generate_3d_model`, `check_generation`, `search_models`, `compose_ar_scene`, `export_ar` and `create_ar_page`. Everything except `generate_3d_model` works without a key.
-
-### Why does my "View in AR" button do nothing on an iPhone?
-
-iOS only opens Quick Look while the page still holds the tap that asked for it, and converting a GLB to USDZ takes longer than that. Call `prepareNativeAr()` ahead of the tap to convert and cache the file, then call `handoff.open()` synchronously inside the click handler, as in the code above. The bundled studio does this for you.
-
-### Why do my own models fail to load?
-
-Almost always CORS. The browser loads each `.glb` directly, so the host serving it must send an `access-control-allow-origin` header that allows your page. Model URLs must also be https or site-relative, and the studio reports the failure in its status line.
-
-### Can I use my own model catalogue instead of the built-in library?
-
-Yes. Set the `assets` option to a JSON manifest URL, a list you hold in code with `staticSource()`, or a custom source object with a `list()` function, or combine several as tabs. Visitors can also override it with `?assets=<https url>` unless you set `allowUrlOverride: false`.
-
-### Is it free to use, and under what licence?
-
-The package is Apache-2.0 and the default model library is CC0, so it is free to use in commercial projects. The default generation and animation endpoints are hosted by three.ws, and every one of them is a URL option you can change.
 
 ## Licence and credits
 
@@ -536,7 +494,7 @@ Know someone who would use it? [Post on X](https://twitter.com/intent/tweet?text
 
 ## Built for AI agents too
 
-Coding agents and LLM tooling can read this repo directly: [llms.txt](./llms.txt), [llms-full.txt](./llms-full.txt). Point an agent at `https://github.com/nirholas/3D-AR-Studio` and it has the context it needs.
+Coding agents and LLM tooling can read this repo directly: [AGENTS.md](./AGENTS.md), [llms.txt](./llms.txt), [llms-full.txt](./llms-full.txt). Point an agent at `https://github.com/nirholas/3D-AR-Studio` and it has the context it needs.
 
 ## More from the same author
 
