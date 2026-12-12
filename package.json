@@ -83,7 +83,7 @@
 		"zod": "^4.6.7"
 	},
 	"peerDependencies": {
-		"@colyseus/schema": "^3.0.0",
+		"@colyseus/schema": "^5.0.52",
 		"colyseus.js": "^0.16.0",
 		"three": ">=0.160.0"
 	},
@@ -99,7 +99,7 @@
 		}
 	},
 	"devDependencies": {
-		"@colyseus/schema": "^3.0.0",
+		"@colyseus/schema": "^5.0.52",
 		"colyseus.js": "^0.16.22",
 		"esbuild": "^0.28.0",
 		"eslint": "^9.20.0",
