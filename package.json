@@ -79,7 +79,7 @@
 		"prepack": "node scripts/build.mjs"
 	},
 	"dependencies": {
-		"@modelcontextprotocol/sdk": "^1.32.0",
+		"@modelcontextprotocol/sdk": "^1.32.3",
 		"zod": "^4.6.7"
 	},
 	"peerDependencies": {
@@ -103,7 +103,7 @@
 		"colyseus.js": "^0.16.22",
 		"esbuild": "^0.28.0",
 		"eslint": "^10.17.0",
-		"three": "^0.187.0"
+		"three": "^0.188.0"
 	},
 	"engines": {
 		"node": "^22.20.0 || >=24.5.0"
